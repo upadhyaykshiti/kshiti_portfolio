@@ -1,0 +1,153 @@
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 7rem 0 4rem;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; width: 100%; }
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 2rem;
+  padding: 0.4rem 1rem;
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: blink 2s infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.3); }
+}
+.title {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+.gradient {
+  background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.role {
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+  min-height: 1.8rem;
+}
+.desc {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+  font-size: 0.97rem;
+}
+.btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.6rem;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  transition: all 0.2s;
+}
+.btnPrimary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(59, 130, 246, 0.45); }
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.6rem;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: all 0.2s;
+}
+.btnGhost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+/* 3D Card */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transform: perspective(800px) rotateY(-8deg) rotateX(3deg);
+  transition: transform 0.5s;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 20%, rgba(59,130,246,0.09), transparent 60%);
+  pointer-events: none;
+}
+.card:hover { transform: perspective(800px) rotateY(-2deg) rotateX(1deg); }
+.avatar {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; font-weight: 800; color: #fff;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 30px rgba(59,130,246,0.45);
+}
+.cardName { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.2rem; }
+.cardRole { font-size: 0.82rem; color: var(--accent); margin-bottom: 1.5rem; font-weight: 500; }
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.stat {
+  background: rgba(255,255,255,0.04);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+}
+.statNum { font-size: 1.5rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.statLabel { font-size: 0.7rem; color: var(--muted); margin-top: 0.25rem; letter-spacing: 0.04em; }
+.tagRow { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tag {
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.2);
+  border-radius: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.7rem;
+  color: var(--accent3);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .inner { grid-template-columns: 1fr; }
+  .card { transform: none !important; }
+}

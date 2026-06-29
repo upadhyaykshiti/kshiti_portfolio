@@ -1,0 +1,104 @@
+.section { position: relative; z-index: 1; padding: 6rem 0 8rem; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+.box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  padding: 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.1), transparent 60%);
+  pointer-events: none;
+}
+.boxTitle { font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem; }
+.boxSub {
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.7;
+}
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  background: rgba(255,255,255,0.03);
+}
+.link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(59,130,246,0.08);
+  transform: translateY(-2px);
+}
+.divider {
+  position: relative;
+  height: 1px;
+  background: var(--border);
+  margin: 2rem 0;
+}
+.dividerLabel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card);
+  padding: 0 1rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.socialRow {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.social {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+  transition: all 0.2s;
+  background: rgba(255,255,255,0.03);
+}
+.social:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(59,130,246,0.1);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .box { padding: 2.5rem 1.5rem; }
+  .boxTitle { font-size: 1.5rem; }
+  .links { flex-direction: column; align-items: center; }
+}
